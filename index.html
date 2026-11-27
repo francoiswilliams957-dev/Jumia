@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Jumia Careers | Apply with purpose</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- RESET & GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      color: #1e2a41;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* simple inter font via google fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+    /* ---------- COLOR TOKENS ---------- */
+    :root {
+      --jumia-orange: #f68b1e;
+      --jumia-orange-dark: #e07a0e;
+      --jumia-blue: #1e2a41;
+      --jumia-blue-light: #2a3a5a;
+      --gray-bg: #f5f7fa;
+      --gray-border: #e2e8f0;
+      --gray-text: #5e6f8d;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------- HEADER (Jumia style) ---------- */
+    .header {
+      background-color: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 14px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: -0.5px;
+      color: var(--jumia-blue);
+    }
+
+    .logo i {
+      color: var(--jumia-orange);
+      font-size: 2rem;
+    }
+
+    .logo span {
+      color: var(--jumia-orange);
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-weight: 500;
+      color: var(--gray-text);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--jumia-orange);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--jumia-orange);
+      color: var(--jumia-orange);
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--jumia-orange);
+      color: white;
+    }
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+      background: linear-gradient(135deg, #1e2a41 0%, #25334b 100%);
+      color: white;
+      padding: 50px 0 60px;
+      border-radius: 0 0 40px 40px;
+      margin-bottom: 24px;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      background: rgba(246, 139, 30, 0.15);
+      color: var(--jumia-orange);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+      padding: 6px 18px;
+      border-radius: 40px;
+      border: 1px solid rgba(246, 139, 30, 0.3);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 i {
+      color: var(--jumia-orange);
+      font-style: normal;
+    }
+
+    .hero p {
+      color: #b0c1da;
+      font-size: 1.15rem;
+      max-width: 580px;
+      margin-bottom: 12px;
+    }
+
+    .hero-payment-note {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 100px;
+      padding: 10px 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-payment-note i {
+      color: var(--jumia-orange);
+      font-size: 1.2rem;
+    }
+
+    /* ---------- JOB LISTINGS SECTION ---------- */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin: 40px 0 24px;
+    }
+
+    .section-title h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--jumia-blue);
+      letter-spacing: -0.02em;
+    }
+
+    .section-title h2 i {
+      color: var(--jumia-orange);
+      margin-right: 8px;
+    }
+
+    .filter-badge {
+      background: var(--white);
+      border: 1px solid var(--gray-border);
+      border-radius: 40px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gray-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+
+    /* ---------- JOB CARD ---------- */
+    .job-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-border);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .job-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #d0dae8;
+    }
+
+    .job-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .company-logo {
+      width: 48px;
+      height: 48px;
+      background: #fff3e6;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--jumia-orange);
+      font-size: 1.5rem;
+      border: 1px solid #ffe2c7;
+    }
+
+    .job-tag {
+      background: #eef2f9;
+      color: var(--jumia-blue-light);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 40px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .job-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--jumia-blue);
+      line-height: 1.3;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 12px 0 16px;
+      color: var(--gray-text);
+      font-size: 0.85rem;
+    }
+
+    .job-meta i {
+      width: 16px;
+      color: var(--jumia-orange);
+      margin-right: 4px;
+    }
+
+    .job-price {
+      background: #fef6ee;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 0 18px;
+      border: 1px solid #ffe4cc;
+    }
+
+    .price-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #b45f06;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+
+    .price-amount {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--jumia-orange-dark);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .price-amount small {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--gray-text);
+      margin-left: 4px;
+    }
+
+    .btn-apply {
+      background: var(--jumia-orange);
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 16px;
+      border-radius: 40px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: auto;
+      box-shadow: 0 4px 10px rgba(246, 139, 30, 0.25);
+      letter-spacing: 0.2px;
+    }
+
+    .btn-apply i {
+      font-size: 1rem;
+    }
+
+    .btn-apply:hover {
+      background: var(--jumia-orange-dark);
+    }
+
+    .btn-apply:active {
+      transform: scale(0.98);
+    }
+
+    /* ---------- PAYMENT MODAL (fixed overlay) ---------- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 28px;
+      max-width: 460px;
+      width: 100%;
+      padding: 28px 26px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.active .modal {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--jumia-blue);
+    }
+
+    .modal-close {
+      background: #f0f3f8;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--jumia-blue);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: #e2e8f0;
+    }
+
+    .modal-sub {
+      color: var(--gray-text);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .payment-summary {
+      background: #f8fafd;
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid var(--gray-border);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+    }
+
+    .summary-row.total {
+      font-weight: 700;
+      border-top: 1px dashed var(--gray-border);
+      padding-top: 10px;
+      margin-top: 6px;
+      color: var(--jumia-blue);
+      font-size: 1.1rem;
+    }
+
+    .summary-row.total span:last-child {
+      color: var(--jumia-orange-dark);
+      font-size: 1.2rem;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .method-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--gray-border);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: border 0.15s, background 0.15s;
+    }
+
+    .method-option.selected {
+      border-color: var(--jumia-orange);
+      background: #fffaf4;
+    }
+
+    .method-option input[type="radio"] {
+      accent-color: var(--jumia-orange);
+      width: 18px;
+      height: 18px;
+      margin-right: 2px;
+    }
+
+    .method-icon {
+      font-size: 1.5rem;
+      color: var(--jumia-blue-light);
+      width: 32px;
+      text-align: center;
+    }
+
+    .method-details {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--jumia-blue);
+    }
+
+    .method-details small {
+      display: block;
+      font-weight: 400;
+      color: var(--gray-text);
+      font-size: 0.75rem;
+      margin-top: 2px;
+    }
+
+    .btn-pay {
+      background: var(--jumia-orange);
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 16px;
+      border-radius: 40px;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-pay:hover {
+      background: var(--jumia-orange-dark);
+    }
+
+    .btn-pay:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .secure-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 0.75rem;
+      color: var(--gray-text);
+    }
+
+    /* ---------- TOAST ---------- */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1e2a41;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      z-index: 2000;
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 90vw;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast i {
+      color: var(--jumia-orange);
+      font-size: 1.2rem;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      background: white;
+      border-top: 1px solid var(--gray-border);
+      padding: 40px 0 30px;
+      margin-top: 30px;
+      color: var(--gray-text);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .footer .logo-small {
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--jumia-blue);
+    }
+
+    .footer .logo-small i {
+      color: var(--jumia-orange);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .section-title h2 {
+        font-size: 1.5rem;
+      }
+
+      .jobs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal {
+        padding: 22px 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 32px 0 40px;
+        border-radius: 0 0 24px 24px;
+      }
+
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+
+      .hero-payment-note {
+        font-size: 0.8rem;
+        padding: 8px 16px;
+      }
+
+      .job-card {
+        padding: 18px;
+      }
+
+      .price-amount {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* utility */
+    .text-orange {
+      color: var(--jumia-orange);
+    }
+
+    .mt-2 {
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <i class="fas fa-shopping-bag"></i>
+        <span>Jumia</span> Careers
+      </div>
+      <div class="nav-links">
+        <a href="#">Jobs</a>
+        <a href="#">Companies</a>
+        <a href="#">Resources</a>
+        <button class="btn-outline"><i class="far fa-user"></i> Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-badge"><i class="fas fa-briefcase"></i> 200+ open roles</div>
+      <h1>Build your career at <i>Jumia</i></h1>
+      <p>Join Africa's leading e‑commerce platform. Apply to verified positions — a small application fee keeps the process serious and spam‑free.</p>
+      <div class="hero-payment-note">
+        <i class="fas fa-lock"></i>
+        <span>Application fee applies · Secure payment</span>
+        <i class="fas fa-chevron-right" style="font-size:0.7rem; opacity:0.7;"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <div class="section-title">
+      <h2><i class="fas fa-bolt"></i> Featured opportunities</h2>
+      <div class="filter-badge"><i class="fas fa-sliders-h"></i> All levels</div>
+    </div>
+
+    <!-- JOB GRID - dynamically generated via JS so it's easy to manage -->
+    <div class="jobs-grid" id="jobsGrid">
+      <!-- job cards injected by JavaScript -->
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="logo-small"><i class="fas fa-shopping-bag"></i> Jumia <span style="color:var(--jumia-orange);">Careers</span></div>
+      <p>© 2025 Jumia. All rights reserved. Application fees are non‑refundable.</p>
+      <p style="font-size: 0.8rem;">Secure payments powered by <i class="fas fa-shield-alt" style="color: var(--jumia-orange);"></i> JumiaPay</p>
+    </div>
+  </footer>
+
+  <!-- PAYMENT MODAL -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Application fee</h3>
+        <button class="modal-close" id="closeModalBtn"><i class="fas fa-times"></i></button>
+      </div>
+      <p class="modal-sub" id="modalJobTitle">Loading job details…</p>
+
+      <div class="payment-summary">
+        <div class="summary-row">
+          <span>Application fee</span>
+          <span id="modalFeeAmount">₦ 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Processing</span>
+          <span>₦ 0</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="modalTotalAmount">₦ 0</span>
+        </div>
+      </div>
+
+      <div class="payment-methods">
+        <label class="method-option selected" id="methodCard">
+          <input type="radio" name="payment" value="card" checked>
+          <i class="fas fa-credit-card method-icon"></i>
+          <span class="method-details">Debit / Credit card <small>Visa, Mastercard, Verve</small></span>
+        </label>
+        <label class="method-option" id="methodTransfer">
+          <input type="radio" name="payment" value="transfer">
+          <i class="fas fa-university method-icon"></i>
+          <span class="method-details">Bank transfer <small>Pay directly from your bank</small></span>
+        </label>
+        <label class="method-option" id="methodUssd">
+          <input type="radio" name="payment" value="ussd">
+          <i class="fas fa-mobile-alt method-icon"></i>
+          <span class="method-details">USSD <small>*737# and others</small></span>
+        </label>
+      </div>
+
+      <button class="btn-pay" id="payNowBtn"><i class="fas fa-lock"></i> Pay & apply</button>
+      <div class="secure-note"><i class="fas fa-shield-alt"></i> Your payment is secure & encrypted</div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage">Payment successful! Application submitted.</span>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- JOB DATA ----------
+      const jobs = [
+        {
+          id: 1,
+          title: 'Senior Frontend Developer',
+          company: 'Jumia Tech',
+          location: 'Lagos, Nigeria',
+          type: 'Full-time',
+          fee: 2000,
+          icon: 'fa-code',
+          tag: 'Engineering'
+        },
+        {
+          id: 2,
+          title: 'Logistics Coordinator',
+          company: 'Jumia Logistics',
+          location: 'Abuja, Nigeria',
+          type: 'Full-time',
+          fee: 1500,
+          icon: 'fa-truck',
+          tag: 'Operations'
+        },
+        {
+          id: 3,
+          title: 'Product Marketing Manager',
+          company: 'Jumia Brand',
+          location: 'Remote, Africa',
+          type
